@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-15
+
+### Changed
+
+- Dependencies: `icu_plurals`, `icu_locale_core` and `icu_provider` 2.4,
+  `fixed_decimal` 0.7.3, `regex` 1.13.2; CLI: `clap` 4.6.10, `serde_json`
+  1.0.157. `rusqlite` stays at 0.40 (0.43 and later need rustc 1.89).
+
 ## [0.3.0] - 2026-12-15
 
 ### Added
