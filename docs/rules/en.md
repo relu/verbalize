@@ -376,6 +376,11 @@ readings the engine already produces).
 
 - `H₂O` "H two O", `Ca²⁺` "Ca two plus", `SO₄²⁻` "SO four two minus";
   same gates as German.
+- **Gases** (**choice**): `CO₂`, `NO₂`, `SO₂`, `SO₃`, `CH₄`, `NH₃`, written with
+  subscripts or plain digits (`CO2`), read letter by letter: "C O two", "C H
+  four". Only this table: `H₂O` "H two O", `O₂` "O two", `H₂SO₄` and the
+  rest keep the reading above. Word-bounded, so `A4`, `MP3`, `CO22` are not
+  formulas.
 
 ## Math expression
 

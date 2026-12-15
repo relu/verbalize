@@ -17,8 +17,9 @@ All notable changes to this project are documented here. The format follows
 - `en`: a measure between `a`/`an`/`this`/`that`/`each`/`every` and the noun
   it modifies is singular and hyphenated: `a 19 m slope` "a nineteen-meter
   slope".
-- `en`: plain-digit gases read letter by letter: `CO2` "C O two" (also
-  `NO2`, `SO2`, `SO3`, `CH4`, `NH3`).
+- `en`: gases read letter by letter, with plain digits or subscripts: `CO2`
+  and `CO₂` "C O two" (also `NO₂`, `SO₂`, `SO₃`, `CH₄`, `NH₃`); `H₂O` and
+  `O₂` are unchanged.
 - `en`, `Region::EnGb`: unit names from CLDR en-GB ("metre", "litre",
   "tonne", "per cent") and "and" in cardinals ("two hundred and twelve"),
   from CLDR `%spellout-numbering-verbose` without its commas. xtask vendors
@@ -26,6 +27,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `en`: `CO₂` is "C O two" (it was "CO two").
 - `en`: bare `h` and `t` after a number are units (they were left as
   written: `7 h` was "seven h"); `12 t` is "twelve tonnes", not CLDR's
   "metric tons".

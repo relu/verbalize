@@ -1,6 +1,6 @@
 # §7.6 Chemical formula — subscripts as numbers, letters as written.
 H₂O	H two O
-CO₂	CO two
+CO₂	C O two
 C₆H₁₂O₆	C six H twelve O six
 Ca²⁺	Ca two plus
 Cl⁻	Cl minus
@@ -11,7 +11,17 @@ H2O	H two O
 NaCl	NaCl
 # a count too large for the reading is not a formula: the subscripts stay as written
 H₅₀₀₀₀₀₀₀₀₀O	H₅₀₀₀₀₀₀₀₀₀O
-# plain-digit gases read letter by letter; the subscripted forms keep their reading
+# the gas table reads letter by letter, written with plain digits or subscripts
+NO₂	N O two
+SO₂	S O two
+SO₃	S O three
+CH₄	C H four
+NH₃	N H three
+CO₂ in habitat 2	C O two in habitat two
+# negative: formulas outside the table keep their reading
+O₂	O two
+H₂O ice	H two O ice
+SO₄²⁻ and H₂SO₄	SO four two minus and H two SO four
 CO2	C O two
 NO2	N O two
 SO2	S O two

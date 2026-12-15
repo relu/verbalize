@@ -48,15 +48,16 @@ pub(super) fn recognizers(months: &str, abbreviations: Option<Regex>) -> Vec<Rec
             common::telephone,
         ),
         recognizer(&p.scientific, common::scientific),
-        recognizer(&p.chemical, common::chemical),
         recognizer(
+            // Above Chemical, which would read `CO₂` as "CO two".
             &super::lexicon::SPELLED_FORMULAS
                 .iter()
-                .map(|(formula, _, _)| *formula)
+                .flat_map(|(formula, _, _)| [formula.to_string(), subscripted(formula)])
                 .collect::<Vec<_>>()
                 .join("|"),
             spelled_formula,
         ),
+        recognizer(&p.chemical, common::chemical),
         recognizer(&p.power, common::power),
         recognizer(&p.zone_offset, common::zone_offset),
         recognizer(&p.math, common::math),
@@ -112,7 +113,18 @@ pub(super) fn recognizers(months: &str, abbreviations: Option<Regex>) -> Vec<Rec
     list
 }
 
-/// `CO2` → "C O two": a plain-digit formula from the table, word-bounded.
+/// `CO₂` as written with subscript digits.
+fn subscripted(formula: &str) -> String {
+    formula
+        .chars()
+        .map(|c| match c.to_digit(10) {
+            Some(d) => char::from_u32('₀' as u32 + d).unwrap_or(c),
+            None => c,
+        })
+        .collect()
+}
+
+/// `CO2`, `CO₂` → "C O two": a gas formula from the table, word-bounded.
 fn spelled_formula(_: &English, text: &str, caps: &Caps<'_>) -> Option<Match> {
     let whole = group(caps, 0)?;
     if char_before(text, whole.start).is_some_and(|c| c.is_alphanumeric() || common::is_script(c))
@@ -120,9 +132,17 @@ fn spelled_formula(_: &English, text: &str, caps: &Caps<'_>) -> Option<Match> {
     {
         return None;
     }
+    let written: String = text[whole.clone()]
+        .chars()
+        .map(|c| {
+            common::subscript_digit(c)
+                .and_then(|d| char::from_digit(d, 10))
+                .unwrap_or(c)
+        })
+        .collect();
     let (_, letters, count) = super::lexicon::SPELLED_FORMULAS
         .iter()
-        .find(|(formula, _, _)| *formula == &text[whole.clone()])?;
+        .find(|(formula, _, _)| *formula == written)?;
     // The symbol carries its letters already spelled apart ("C O").
     Some(Match::new(
         whole,
