@@ -26,6 +26,9 @@ github-release = "announce"
 # publish-crates.yml's own `contents: read` (needed for actions/checkout)
 # capped at "none" per GitHub's reusable-workflow permission ceiling.
 github-custom-job-permissions = { "publish-crates" = { id-token = "write", packages = "write", contents = "read" } }
+# dist 0.32 defaults aarch64-apple-darwin to `macos-14`, a runner image
+# GitHub has retired; the build job is cancelled before it starts.
+github-custom-runners = { aarch64-apple-darwin = "macos-15" }
 # Whether to install an updater program
 install-updater = false
 # Dependabot bumps the action pins inside the generated release.yml; without
