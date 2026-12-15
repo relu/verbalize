@@ -28,6 +28,10 @@ pub(crate) struct UnitTable {
     /// (Romanian "{0} de kilometri"); empty when there is none. An SI
     /// prefix attaches to the noun after it ("de picomoli").
     pub link: &'static str,
+    /// CLDR units whose regional spelling is not taken over (en-GB writes
+    /// `kelvin` for the plural too; the SI Brochure treats unit names as
+    /// ordinary nouns, so the plural stays "kelvins").
+    pub region_keep: &'static [&'static str],
 }
 
 pub(crate) struct ExtraUnit {
@@ -67,6 +71,8 @@ pub(crate) struct Units {
     /// where a name must win over SI-prefix composition.
     by_name: HashMap<String, UnitRef>,
     plural: PluralRules,
+    /// Regional overlay of the long names (`en-GB`), when selected.
+    region: Option<&'static crate::data::RegionalUnits>,
 }
 
 impl Units {
@@ -137,6 +143,25 @@ impl Units {
             by_id,
             by_name,
             plural,
+            region: None,
+        }
+    }
+
+    /// Selects a regional overlay of CLDR's long unit names by locale
+    /// (`en-GB`: "metre", "litre", "tonne"); an unknown locale changes nothing.
+    pub(crate) fn with_locale(mut self, locale: &str) -> Self {
+        self.region = self.data.regions.iter().find(|r| r.locale == locale);
+        self
+    }
+
+    /// The CLDR unit `id` as spelled in the selected region.
+    fn long_form(&self, id: &str) -> &'static crate::data::Unit {
+        let base = &self.data.units[self.by_id[id]];
+        match self.region {
+            Some(region) if !self.table.region_keep.contains(&base.id) => {
+                region.units.iter().find(|u| u.id == id).unwrap_or(base)
+            }
+            _ => base,
         }
     }
 
@@ -290,7 +315,7 @@ impl Units {
         let category = self.category(n);
         match unit {
             UnitRef::Cldr { id, prefix } => {
-                let cldr = &self.data.units[self.by_id[id]];
+                let cldr = self.long_form(id);
                 let pattern = cldr
                     .long
                     .iter()
@@ -327,7 +352,7 @@ impl Units {
     pub(crate) fn per_name(&self, unit: &UnitRef) -> String {
         match unit {
             UnitRef::Cldr { id, prefix } => {
-                let cldr = &self.data.units[self.by_id[id]];
+                let cldr = self.long_form(id);
                 let per = format!("{{0}} {} ", self.table.per);
                 let name = match cldr.long_per.and_then(|p| p.strip_prefix(per.as_str())) {
                     Some(name) => name.to_string(),
@@ -344,7 +369,12 @@ impl Units {
         let Some(power) = prefix else {
             return name.to_string();
         };
-        let Some((_, pattern)) = self.data.unit_prefixes.iter().find(|(p, _)| *p == power) else {
+        let overlay = self.region.map(|r| r.unit_prefixes).unwrap_or(&[]);
+        let Some((_, pattern)) = overlay
+            .iter()
+            .chain(self.data.unit_prefixes)
+            .find(|(p, _)| *p == power)
+        else {
             return name.to_string();
         };
         // The prefix attaches to the noun, after a linking word ("de picomoli").

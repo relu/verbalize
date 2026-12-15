@@ -2412,4 +2412,6 @@ pub static RO: LangData = LangData {
     months_abbreviated: ["ian.", "feb.", "mar.", "apr.", "mai", "iun.", "iul.", "aug.", "sept.", "oct.", "nov.", "dec."],
     weekdays_wide: ["duminică", "luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"],
     weekdays_abbreviated: ["dum.", "lun.", "mar.", "mie.", "joi", "vin.", "sâm."],
+    regions: &[
+    ],
 };

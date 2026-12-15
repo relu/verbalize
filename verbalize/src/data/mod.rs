@@ -35,6 +35,17 @@ pub struct LangData {
     /// Gregorian weekday names, format context, Sunday first (CLDR order).
     pub weekdays_wide: [&'static str; 7],
     pub weekdays_abbreviated: [&'static str; 7],
+    /// Regional unit-name overlays (`en-GB`): only what differs from `units`.
+    pub regions: &'static [RegionalUnits],
+}
+
+/// The long unit names a regional locale spells differently from its
+/// language (`cldr-units-full/main/en-GB`), and the SI prefix patterns that differ.
+pub struct RegionalUnits {
+    /// BCP-47 locale, e.g. `en-GB`.
+    pub locale: &'static str,
+    pub units: &'static [Unit],
+    pub unit_prefixes: &'static [(i8, &'static str)],
 }
 
 pub struct NumberSymbols {

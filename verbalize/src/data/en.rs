@@ -2157,4 +2157,222 @@ pub static EN: LangData = LangData {
     months_abbreviated: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
     weekdays_wide: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     weekdays_abbreviated: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    regions: &[
+        RegionalUnits { locale: "en-GB", units: &[
+            Unit { id: "acceleration-meter-per-square-second", gender: None, long_name: Some("metres per second squared"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} metre per second squared" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} metres per second squared" },
+            ], short: &[] },
+            Unit { id: "area-square-kilometer", gender: None, long_name: Some("square kilometres"), long_per: Some("{0} per square kilometre"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} square kilometre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} square kilometres" },
+            ], short: &[] },
+            Unit { id: "area-square-meter", gender: None, long_name: Some("square metres"), long_per: Some("{0} per square metre"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} square metre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} square metres" },
+            ], short: &[] },
+            Unit { id: "area-square-centimeter", gender: None, long_name: Some("square centimetres"), long_per: Some("{0} per square centimetre"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} square centimetre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} square centimetres" },
+            ], short: &[] },
+            Unit { id: "concentr-karat", gender: None, long_name: Some("carats"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} carat" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} carats" },
+            ], short: &[] },
+            Unit { id: "concentr-milligram-ofglucose-per-deciliter", gender: None, long_name: Some("milligrams per decilitre"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} milligram per decilitre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} milligrams per decilitre" },
+            ], short: &[] },
+            Unit { id: "concentr-millimole-per-liter", gender: None, long_name: Some("millimoles per litre"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} millimole per litre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} millimoles per litre" },
+            ], short: &[] },
+            Unit { id: "concentr-percent", gender: None, long_name: Some("per cent"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} per cent" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} per cent" },
+            ], short: &[] },
+            Unit { id: "concentr-permille", gender: None, long_name: Some("per mille"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} per mille" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} per mille" },
+            ], short: &[] },
+            Unit { id: "consumption-liter-per-kilometer", gender: None, long_name: Some("litres per kilometre"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} litre per kilometre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} litres per kilometre" },
+            ], short: &[] },
+            Unit { id: "consumption-liter-per-100-kilometer", gender: None, long_name: Some("litres per 100 kilometres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} litre per 100 kilometres" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} litres per 100 kilometres" },
+            ], short: &[] },
+            Unit { id: "consumption-mile-per-gallon", gender: None, long_name: Some("miles per US gallon"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} mile per US gallon" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} miles per US gallon" },
+            ], short: &[] },
+            Unit { id: "consumption-mile-per-gallon-imperial", gender: None, long_name: Some("miles per gallon"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} mile per gallon" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} miles per gallon" },
+            ], short: &[] },
+            Unit { id: "energy-kilowatt-hour", gender: None, long_name: Some("kilowatt-hours"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} kilowatt-hour" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} kilowatt-hours" },
+            ], short: &[] },
+            Unit { id: "force-kilowatt-hour-per-100-kilometer", gender: None, long_name: Some("kilowatt-hours per 100 kilometres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} kilowatt-hour per 100 kilometres" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} kilowatt-hours per 100 kilometres" },
+            ], short: &[] },
+            Unit { id: "graphics-pixel-per-centimeter", gender: None, long_name: Some("pixels per centimetre"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} pixel per centimetre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} pixels per centimetre" },
+            ], short: &[] },
+            Unit { id: "length-earth-radius", gender: None, long_name: Some("earth radius"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} earth radius" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} earth radii" },
+            ], short: &[] },
+            Unit { id: "length-kilometer", gender: None, long_name: Some("kilometres"), long_per: Some("{0} per kilometre"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} kilometre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} kilometres" },
+            ], short: &[] },
+            Unit { id: "length-meter", gender: None, long_name: Some("metres"), long_per: Some("{0} per metre"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} metre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} metres" },
+            ], short: &[] },
+            Unit { id: "length-decimeter", gender: None, long_name: Some("decimetres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} decimetre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} decimetres" },
+            ], short: &[] },
+            Unit { id: "length-centimeter", gender: None, long_name: Some("centimetres"), long_per: Some("{0} per centimetre"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} centimetre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} centimetres" },
+            ], short: &[] },
+            Unit { id: "length-millimeter", gender: None, long_name: Some("millimetres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} millimetre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} millimetres" },
+            ], short: &[] },
+            Unit { id: "length-micrometer", gender: None, long_name: Some("micrometres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} micrometre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} micrometres" },
+            ], short: &[] },
+            Unit { id: "length-nanometer", gender: None, long_name: Some("nanometres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} nanometre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} nanometres" },
+            ], short: &[] },
+            Unit { id: "length-picometer", gender: None, long_name: Some("picometres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} picometre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} picometres" },
+            ], short: &[] },
+            Unit { id: "length-mile-scandinavian", gender: None, long_name: Some("Scandinavian mile"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} Scandinavian mile" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} Scandinavian miles" },
+            ], short: &[] },
+            Unit { id: "light-candela", gender: None, long_name: Some("candela"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} candela" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} candelas" },
+            ], short: &[] },
+            Unit { id: "light-lumen", gender: None, long_name: Some("lumen"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} lumen" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} lumens" },
+            ], short: &[] },
+            Unit { id: "mass-tonne", gender: None, long_name: Some("tonnes"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} tonne" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} tonnes" },
+            ], short: &[] },
+            Unit { id: "mass-stone", gender: None, long_name: Some("stone"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} stone" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} stone" },
+            ], short: &[] },
+            Unit { id: "pressure-millimeter-ofhg", gender: None, long_name: Some("millimetres of mercury"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} millimetre of mercury" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} millimetres of mercury" },
+            ], short: &[] },
+            Unit { id: "speed-kilometer-per-hour", gender: None, long_name: Some("kilometres per hour"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} kilometre per hour" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} kilometres per hour" },
+            ], short: &[] },
+            Unit { id: "speed-meter-per-second", gender: None, long_name: Some("metres per second"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} metre per second" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} metres per second" },
+            ], short: &[] },
+            Unit { id: "temperature-generic", gender: None, long_name: Some("degrees"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} degree temperature" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} degrees temperature" },
+            ], short: &[] },
+            Unit { id: "temperature-kelvin", gender: None, long_name: Some("kelvin"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} kelvin" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} kelvin" },
+            ], short: &[] },
+            Unit { id: "torque-newton-meter", gender: None, long_name: Some("newton metres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} newton metre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} newton metres" },
+            ], short: &[] },
+            Unit { id: "volume-cubic-kilometer", gender: None, long_name: Some("cubic kilometres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} cubic kilometre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} cubic kilometres" },
+            ], short: &[] },
+            Unit { id: "volume-cubic-meter", gender: None, long_name: Some("cubic metres"), long_per: Some("{0} per cubic metre"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} cubic metre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} cubic metres" },
+            ], short: &[] },
+            Unit { id: "volume-cubic-centimeter", gender: None, long_name: Some("cubic centimetres"), long_per: Some("{0} per cubic centimetre"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} cubic centimetre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} cubic centimetres" },
+            ], short: &[] },
+            Unit { id: "volume-megaliter", gender: None, long_name: Some("megalitres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} megalitre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} megalitres" },
+            ], short: &[] },
+            Unit { id: "volume-hectoliter", gender: None, long_name: Some("hectolitres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} hectolitre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} hectolitres" },
+            ], short: &[] },
+            Unit { id: "volume-liter", gender: None, long_name: Some("litres"), long_per: Some("{0} per litre"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} litre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} litres" },
+            ], short: &[] },
+            Unit { id: "volume-deciliter", gender: None, long_name: Some("decilitres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} decilitre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} decilitres" },
+            ], short: &[] },
+            Unit { id: "volume-centiliter", gender: None, long_name: Some("centilitres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} centilitre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} centilitres" },
+            ], short: &[] },
+            Unit { id: "volume-milliliter", gender: None, long_name: Some("millilitres"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} millilitre" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} millilitres" },
+            ], short: &[] },
+            Unit { id: "volume-gallon", gender: None, long_name: Some("US gallons"), long_per: Some("{0} per US gallon"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} US gallon" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} US gallons" },
+            ], short: &[] },
+            Unit { id: "volume-gallon-imperial", gender: None, long_name: Some("gallons"), long_per: Some("{0} per gallon"), long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} gallon" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} gallons" },
+            ], short: &[] },
+            Unit { id: "volume-quart", gender: None, long_name: Some("US quarts"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} US quart" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} US quarts" },
+            ], short: &[] },
+            Unit { id: "volume-fluid-ounce", gender: None, long_name: Some("US fluid ounces"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} US fluid ounce" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} US fluid ounces" },
+            ], short: &[] },
+            Unit { id: "volume-fluid-ounce-imperial", gender: None, long_name: Some("fluid ounces"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} fluid ounce" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} fluid ounces" },
+            ], short: &[] },
+            Unit { id: "volume-dessert-spoon", gender: None, long_name: Some("US dessertspoons"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} US dessertspoon" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} US dessertspoons" },
+            ], short: &[] },
+            Unit { id: "volume-dessert-spoon-imperial", gender: None, long_name: Some("dessertspoons"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} dessertspoon" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} dessertspoons" },
+            ], short: &[] },
+            Unit { id: "volume-quart-imperial", gender: None, long_name: Some("quarts"), long_per: None, long: &[
+            UnitPattern { plural: PluralCategory::One, case: Case::Nominative, pattern: "{0} quart" },
+            UnitPattern { plural: PluralCategory::Other, case: Case::Nominative, pattern: "{0} quarts" },
+            ], short: &[] },
+        ], unit_prefixes: &[
+            (1, "deca{0}"),
+        ] },
+    ],
 };

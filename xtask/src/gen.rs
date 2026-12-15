@@ -13,6 +13,16 @@ pub type Result<T, E = Error> = std::result::Result<T, E>;
 pub const LANGUAGES: [&str; 3] = ["de", "en", "ro"];
 pub const SUPPLEMENTAL: &str = "cldr-core/supplemental/currencyData.json";
 
+/// Regional locales whose unit names are vendored as an overlay on their
+/// language's (`en-GB` "metre", "litre", "tonne", "per cent"):
+/// `(language, locale)`.
+pub const REGIONS: [(&str, &str); 1] = [("en", "en-GB")];
+
+/// The CLDR file a regional overlay is generated from.
+pub fn region_file(locale: &str) -> String {
+    format!("cldr-units-full/main/{locale}/units.json")
+}
+
 /// The per-language CLDR files the generator needs, relative to `cldr-json/` in
 /// the upstream repository and to `xtask/cldr/` locally.
 pub fn lang_files(lang: &str) -> [String; 5] {
@@ -94,8 +104,70 @@ fn lang_source(cldr: &Path, lang: &str, header: &str) -> Result<String> {
     write_currencies(&mut out, &currencies, lang)?;
     write_units(&mut out, &units, lang)?;
     write_calendar(&mut out, &dates, lang)?;
+    write_regions(&mut out, cldr, &units, lang)?;
     out.push_str("};\n");
     Ok(out)
+}
+
+/// The regional overlays of `lang`: every unit whose long forms the
+/// regional locale spells differently (cldr-json is resolved, so a unit
+/// equal to the language's is inherited, not overridden), and the prefix
+/// patterns that differ.
+fn write_regions(out: &mut String, cldr: &Path, base: &Json, lang: &str) -> Result<()> {
+    let base_long = base.object(&format!("main/{lang}/units/long"))?;
+    out.push_str("    regions: &[\n");
+    for (_, locale) in REGIONS.iter().filter(|(l, _)| *l == lang) {
+        let json = Json::load(cldr, &region_file(locale))?;
+        let long = json.object(&format!("main/{locale}/units/long"))?;
+        writeln!(
+            out,
+            "        RegionalUnits {{ locale: {}, units: &[",
+            lit(locale)
+        )?;
+        for (id, entry) in long {
+            if !is_unit(id) || base_long.get(id) == Some(entry) {
+                continue;
+            }
+            let l = unit_forms(Some(entry), &format!("{}: long/{id}", json.file))?;
+            let gender = match l.gender {
+                Some(g) => format!("Some(Gender::{})", gender_variant(g, id)?),
+                None => "None".to_string(),
+            };
+            writeln!(
+                out,
+                "            Unit {{ id: {}, gender: {gender}, long_name: {}, long_per: {}, long: &[",
+                lit(id),
+                opt_lit(l.name),
+                opt_lit(l.per)
+            )?;
+            write_patterns(out, &l.patterns)?;
+            out.push_str("            ], short: &[] },\n");
+        }
+        out.push_str("        ], unit_prefixes: &[\n");
+        for (id, entry) in long {
+            let Some(power) = id.strip_prefix("10p") else {
+                continue;
+            };
+            if base_long.get(id) == Some(entry) {
+                continue;
+            }
+            let power: i8 = power
+                .parse()
+                .map_err(|e| format!("{}: {id}: {e}", json.file))?;
+            let ctx = format!("{}: long/{id}", json.file);
+            let pattern = entry
+                .get("unitPrefixPattern")
+                .ok_or_else(|| format!("{ctx}: no unitPrefixPattern"))?;
+            writeln!(
+                out,
+                "            ({power}, {}),",
+                lit(expect_str(pattern, &ctx)?)
+            )?;
+        }
+        out.push_str("        ] },\n");
+    }
+    out.push_str("    ],\n");
+    Ok(())
 }
 
 /// `NumberSymbols` field name and value, in struct order.

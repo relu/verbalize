@@ -77,6 +77,11 @@ fn download(tag: &str, dir: &Path) -> gen::Result<()> {
         .iter()
         .flat_map(|l| gen::lang_files(l))
         .collect();
+    files.extend(
+        gen::REGIONS
+            .iter()
+            .map(|(_, locale)| gen::region_file(locale)),
+    );
     files.push(gen::SUPPLEMENTAL.to_string());
     for rel in &files {
         fetch(&format!("{RAW}/{tag}/cldr-json/{rel}"), &dir.join(rel))?;

@@ -221,6 +221,7 @@ pub(super) const UNIT_TABLE: UnitTable = UnitTable {
     deny_bare: &["s", "d", "N", "A", "J", "G", "t", "a", "c", "din"],
     per: "pe",
     link: "de",
+    region_keep: &[],
 };
 
 pub(super) const GIGA_CONTEXT: &[&str] = &["G/l", "G/L"];

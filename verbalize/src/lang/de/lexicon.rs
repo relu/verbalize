@@ -427,6 +427,7 @@ pub(super) const UNIT_TABLE: UnitTable = UnitTable {
     deny_bare: &["s", "h", "d", "N", "A", "J", "L", "G", "t", "in", "dem"],
     per: "pro",
     link: "",
+    region_keep: &[],
 };
 
 /// Bare `G` is Giga only before `/l`.
