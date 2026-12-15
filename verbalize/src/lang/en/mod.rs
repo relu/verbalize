@@ -36,6 +36,8 @@ pub(crate) struct English {
     recognizers: Recognizers<English>,
     /// Day before month in numeric dates and "the first of November" (en-GB).
     day_first: bool,
+    /// En-GB: "and" in numbers, set with `day_first` by `Region::EnGb`.
+    british: bool,
     months: HashMap<&'static str, u8>,
     abbreviations: HashMap<String, (String, String)>,
 }
@@ -88,12 +90,19 @@ impl English {
         let month_alternation: Vec<String> = month_names.iter().map(|m| regex::escape(m)).collect();
         English {
             data,
-            units: Units::new(data, &lexicon::UNIT_TABLE),
+            units: Units::new(data, &lexicon::UNIT_TABLE).with_locale(
+                if options.region == Some(Region::EnGb) {
+                    "en-GB"
+                } else {
+                    "en"
+                },
+            ),
             recognizers: Recognizers::new(classify::recognizers(
                 &month_alternation.join("|"),
                 abbreviation_regex,
             )),
             day_first: options.region == Some(Region::EnGb),
+            british: options.region == Some(Region::EnGb),
             months,
             abbreviations,
         }
@@ -132,7 +141,7 @@ impl Context for English {
     }
 
     fn words(&self, n: &Numeral, _: Option<Gender>) -> String {
-        verbalize::words(n)
+        self.words_of(n)
     }
 
     /// Any bare four-digit number from 1000 reads as a year ("ten sixty-six").
@@ -148,6 +157,32 @@ impl Context for English {
 
     fn is_year(&self, year: u64) -> bool {
         (1000..=2999).contains(&year)
+    }
+
+    /// `a 19 m slope`: a measure between a singular determiner and the
+    /// noun it modifies is singular and hyphenated.
+    fn attributive(&self, text: &str, range: &Range<usize>) -> bool {
+        let Some(determiner) = super::previous_word(text, range.start) else {
+            return false;
+        };
+        // Directly before, on the same line: `a 19 m`, never `a\n19 m`.
+        if !text[..range.start].ends_with(&format!("{determiner} ")) {
+            return false;
+        }
+        if !lexicon::SINGULAR_DETERMINERS.contains(&determiner.to_lowercase().as_str()) {
+            return false;
+        }
+        // The unit is followed by one space and a lower-case noun on the same line.
+        let rest = &text[range.end..];
+        if !rest.starts_with(' ') {
+            return false;
+        }
+        let Some((word, _)) = super::next_word(text, range.end) else {
+            return false;
+        };
+        word.starts_with(char::is_lowercase)
+            && word.chars().all(char::is_alphabetic)
+            && !lexicon::NOT_A_NOUN.contains(&word)
     }
 
     /// Bare `G` is giga only before `/l`.

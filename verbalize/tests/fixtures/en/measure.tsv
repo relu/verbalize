@@ -41,3 +41,78 @@ It flies 2 million km/h today.	It flies two million kilometers per hour today.
 5 mg	five mg
 5mg	fivemg
 5 %	five %
+# hours and tonnes: `h` and `t` are units after a number (SI Brochure 9th ed., Table 6 and 8); CLDR en says "metric ton", the SI name is "tonne"
+7 h	seven hours
+1 h	one hour
+12 t	twelve tonnes
+1 t	one tonne
+3 kt	three kilotonnes
+# watt hours: CLDR has kWh; Wh, MWh, GWh are the same composition
+5 kWh	five kilowatt-hours
+300 Wh	three hundred watt hours
+1 Wh	one watt hour
+2.1 MWh	two point one megawatt hours
+2 GWh	two gigawatt hours
+# radiation: sievert, gray, person-sievert (collective dose), dose rates
+8.2 Sv	eight point two sieverts
+1 Sv	one sievert
+17 mSv	seventeen millisieverts
+0.67 mSv/h	zero point six seven millisieverts per hour
+5 µSv/h	five microsieverts per hour
+5 μSv/h	five microsieverts per hour
+1 Gy	one gray
+56.6 person-Sv	fifty-six point six person-sieverts
+1 person-Sv	one person-sievert
+3 person-mSv	three person-millisieverts
+# negative: person-days is a counted noun, not a unit
+44 person-days of illness	forty-four person-days of illness
+# pressure, temperature, concentration, flux, rates, sound, frequency
+3.9 Pa	three point nine pascals
+70 kPa	seventy kilopascals
+1013 hPa	one thousand thirteen hectopascals
+212 K	two hundred twelve kelvins
+1 K	one kelvin
+400 ppm	four hundred parts per million
+765 W/m²	seven hundred sixty-five watts per square meter
+2 kg/day	two kilograms per day
+18 m/s	eighteen meters per second
+40 dB	forty decibels
+50 Hz	fifty hertz
+2 kHz	two kilohertz
+# a word, not a unit
+12 sols	twelve sols
+1 sol	one sol
+# attributive: a measure before the noun it modifies is singular and hyphenated
+a 19 m slope	a nineteen-meter slope
+an 8 h shift	an eight-hour shift
+a 21 m wall	a twenty-one-meter wall
+a 2 kg bag	a two-kilogram bag
+a 30 km/h limit	a thirty-kilometer per hour limit
+# negative: a plural count, a preposition, a verb or the end of the clause is not attributive
+the 19 m slope	the nineteen meters slope
+19 m slopes	nineteen meters slopes
+a 5 kg of flour	a five kilograms of flour
+a 2 h is	a two hours is
+It is a 19 m.	It is a nineteen meters.
+a 19 m Slope	a nineteen meters Slope
+# region: EnGb
+# en-GB: CLDR en-GB spells metre, litre, tonne ("per cent"); kelvin keeps its plural
+10 km	ten kilometres
+2 m	two metres
+80 m²	eighty square metres
+5 cm³	five cubic centimetres
+120 km/h	one hundred and twenty kilometres per hour
+18 m/s	eighteen metres per second
+765 W/m²	seven hundred and sixty-five watts per square metre
+1.5 L	one point five litres
+500 mL	five hundred millilitres
+12 t	twelve tonnes
+212 K	two hundred and twelve kelvins
+1 K	one kelvin
+a 19 m slope	a nineteen-metre slope
+a 2 L bottle	a two-litre bottle
+5 kg	five kilograms
+6 ft	six feet
+7 h	seven hours
+2.1 MWh	two point one megawatt hours
+# region: default

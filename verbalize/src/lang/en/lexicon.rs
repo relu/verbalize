@@ -217,14 +217,75 @@ pub(super) const UNIT_TABLE: UnitTable = UnitTable {
             other: "decibels",
             gender: None,
         },
+        // CLDR en calls the tonne a "metric ton"; the SI Brochure (9th ed.,
+        // Table 8) names it "tonne", and en-GB CLDR agrees.
+        ExtraUnit {
+            symbol: "t",
+            one: "tonne",
+            few: None,
+            other: "tonnes",
+            gender: None,
+        },
+        ExtraUnit {
+            symbol: "kt",
+            one: "kilotonne",
+            few: None,
+            other: "kilotonnes",
+            gender: None,
+        },
+        ExtraUnit {
+            symbol: "Mt",
+            one: "megatonne",
+            few: None,
+            other: "megatonnes",
+            gender: None,
+        },
+        // CLDR has only `kWh` (kilowatt-hour); the other energy-hour symbols
+        // are read as the unit name with a space.
+        ExtraUnit {
+            symbol: "Wh",
+            one: "watt hour",
+            few: None,
+            other: "watt hours",
+            gender: None,
+        },
+        ExtraUnit {
+            symbol: "MWh",
+            one: "megawatt hour",
+            few: None,
+            other: "megawatt hours",
+            gender: None,
+        },
+        ExtraUnit {
+            symbol: "GWh",
+            one: "gigawatt hour",
+            few: None,
+            other: "gigawatt hours",
+            gender: None,
+        },
+        ExtraUnit {
+            symbol: "person-Sv",
+            one: "person-sievert",
+            few: None,
+            other: "person-sieverts",
+            gender: None,
+        },
+        ExtraUnit {
+            symbol: "person-mSv",
+            one: "person-millisievert",
+            few: None,
+            other: "person-millisieverts",
+            gender: None,
+        },
     ],
     prefer: &[("pt", "volume-pint"), ("°", "angle-degree")],
     // Single letters and English words that are also symbols.
     deny_bare: &[
-        "s", "h", "d", "N", "A", "J", "G", "t", "c", "in", "a", "y", "mo", "my",
+        "s", "d", "N", "A", "J", "G", "c", "in", "a", "y", "mo", "my",
     ],
     per: "per",
     link: "",
+    region_keep: &["temperature-kelvin"],
 };
 
 /// Bare `G` is giga only before `/l`, `/L`.
@@ -277,3 +338,31 @@ pub(super) const ABBREVIATIONS: &[(&str, &str)] = &[
 
 /// "St." is "Saint" before a capitalised name and "Street" otherwise.
 pub(super) const SAINT: &str = "Saint";
+
+/// Plain-digit formulas read letter by letter: written `CO2`, spoken
+/// "C O two" (the glued-digit rendering would give "CO two"). `(formula,
+/// element letters spelled apart, count)`.
+pub(super) const SPELLED_FORMULAS: &[(&str, &str, u32)] = &[
+    ("CO2", "C O", 2),
+    ("NO2", "N O", 2),
+    ("SO2", "S O", 2),
+    ("SO3", "S O", 3),
+    ("CH4", "C H", 4),
+    ("NH3", "N H", 3),
+];
+
+/// Words after `a`/`an`/`this`/`that`/`each`/`every` and a measure that
+/// are not the noun the measure modifies: prepositions, conjunctions,
+/// auxiliaries, pronouns and common adverbs (`a 5 kg of flour`, `a 5 m is`).
+pub(super) const NOT_A_NOUN: &[&str] = &[
+    "a", "an", "and", "are", "as", "at", "be", "been", "but", "by", "can", "could", "did", "do",
+    "does", "for", "from", "had", "has", "have", "he", "i", "if", "in", "into", "is", "it", "its",
+    "may", "might", "must", "not", "of", "on", "or", "per", "she", "should", "so", "than", "that",
+    "the", "then", "there", "they", "to", "up", "was", "we", "were", "when", "which", "while",
+    "who", "will", "with", "would", "you", "away", "ago", "apart", "later", "earlier", "before",
+    "after", "above", "below", "off", "out", "over", "under", "north", "south", "east", "west",
+];
+
+/// Determiners that take one countable noun, so a measure after them is
+/// never a plural count.
+pub(super) const SINGULAR_DETERMINERS: &[&str] = &["a", "an", "this", "that", "each", "every"];

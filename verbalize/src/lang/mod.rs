@@ -76,6 +76,12 @@ pub(crate) trait Context: Send + Sync + 'static {
     fn counted_noun<'a>(&self, text: &'a str, at: usize) -> Option<(&'a str, bool)> {
         next_word(text, at).map(|(word, _)| (word, false))
     }
+    /// Whether a measure at `range` of `text` modifies the noun after it
+    /// (`a 19 m slope`) and so takes the singular, hyphenated form
+    /// ("a nineteen-meter slope"). Default: never.
+    fn attributive(&self, _text: &str, _range: &Range<usize>) -> bool {
+        false
+    }
     /// Bare four-digit numbers in this range read as years.
     fn is_year(&self, year: u64) -> bool;
     /// Resolves a written unit, with the language's own gates on top of

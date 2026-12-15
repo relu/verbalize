@@ -49,6 +49,14 @@ pub(super) fn recognizers(months: &str, abbreviations: Option<Regex>) -> Vec<Rec
         ),
         recognizer(&p.scientific, common::scientific),
         recognizer(&p.chemical, common::chemical),
+        recognizer(
+            &super::lexicon::SPELLED_FORMULAS
+                .iter()
+                .map(|(formula, _, _)| *formula)
+                .collect::<Vec<_>>()
+                .join("|"),
+            spelled_formula,
+        ),
         recognizer(&p.power, common::power),
         recognizer(&p.zone_offset, common::zone_offset),
         recognizer(&p.math, common::math),
@@ -102,6 +110,27 @@ pub(super) fn recognizers(months: &str, abbreviations: Option<Regex>) -> Vec<Rec
         });
     }
     list
+}
+
+/// `CO2` → "C O two": a plain-digit formula from the table, word-bounded.
+fn spelled_formula(_: &English, text: &str, caps: &Caps<'_>) -> Option<Match> {
+    let whole = group(caps, 0)?;
+    if char_before(text, whole.start).is_some_and(|c| c.is_alphanumeric() || common::is_script(c))
+        || char_after(text, whole.end).is_some_and(|c| c.is_alphanumeric() || common::is_script(c))
+    {
+        return None;
+    }
+    let (_, letters, count) = super::lexicon::SPELLED_FORMULAS
+        .iter()
+        .find(|(formula, _, _)| *formula == &text[whole.clone()])?;
+    // The symbol carries its letters already spelled apart ("C O").
+    Some(Match::new(
+        whole,
+        Token::Chemical(vec![
+            ChemicalPart::Symbol((*letters).to_string()),
+            ChemicalPart::Count(*count),
+        ]),
+    ))
 }
 
 fn u8_at(text: &str) -> Option<u8> {

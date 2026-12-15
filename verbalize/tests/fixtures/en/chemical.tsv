@@ -11,3 +11,15 @@ H2O	H two O
 NaCl	NaCl
 # a count too large for the reading is not a formula: the subscripts stay as written
 H₅₀₀₀₀₀₀₀₀₀O	H₅₀₀₀₀₀₀₀₀₀O
+# plain-digit gases read letter by letter; the subscripted forms keep their reading
+CO2	C O two
+NO2	N O two
+SO2	S O two
+CH4	C H four
+NH3	N H three
+CO2 in habitat 2 is at 0.5 %	C O two in habitat two is at zero point five percent
+# negative: a glued letter or digit, or a similar identifier, is not a formula
+CO22	CO twenty-two
+MCO2	MCO two
+A4	A four
+MP3	MP three

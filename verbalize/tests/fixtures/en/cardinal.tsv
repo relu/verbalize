@@ -18,3 +18,27 @@ B1	B one
 # negative scaled count
 -1 million people	minus one million people
 -3 million people	minus three million people
+# region: EnGb
+# en-GB reads "and" between a hundred or a thousand and the rest (CLDR `%spellout-numbering-verbose`, commas between groups dropped)
+12	twelve
+100	one hundred
+101	one hundred and one
+212	two hundred and twelve
+1,000	one thousand
+1,005	one thousand and five
+1,100	one thousand one hundred
+1,200	one thousand two hundred
+1,234	one thousand two hundred and thirty-four
+100,005	one hundred thousand and five
+1,000,005	one million and five
+1,200,000	one million two hundred thousand
+1,234,567	one million two hundred and thirty-four thousand five hundred and sixty-seven
+-212	minus two hundred and twelve
+212.5	two hundred and twelve point five
+# the year, the ordinal and the digit-by-digit readings do not take "and"
+1984	nineteen eighty-four
+2012	twenty twelve
+212th	two hundred twelfth
++44 20 7946 0958	plus four four, two zero, seven nine four six, zero nine five eight
+$212	two hundred and twelve dollars
+# region: default

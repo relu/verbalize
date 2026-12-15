@@ -6,6 +6,30 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `en`: units a game or lab report writes after a number: `h` "hour(s)" and
+  `t` "tonne(s)" (with `kt`, `Mt`), `Wh`/`MWh`/`GWh` watt hours,
+  `person-Sv`/`person-mSv` person-sieverts. `Sv`, `Gy`, `mSv/h`, `µSv/h`,
+  `Pa`/`kPa`/`hPa`, `K` ("kelvins", SI Brochure §5.3), `°C`, `ppm`, `W/m²`,
+  `kg/day`, `m/s`, `dB`, `Hz`/`kHz`, `sol(s)` and ranges such as `3–5 people`
+  are checked and fixed by fixtures.
+- `en`: a measure between `a`/`an`/`this`/`that`/`each`/`every` and the noun
+  it modifies is singular and hyphenated: `a 19 m slope` "a nineteen-meter
+  slope".
+- `en`: plain-digit gases read letter by letter: `CO2` "C O two" (also
+  `NO2`, `SO2`, `SO3`, `CH4`, `NH3`).
+- `en`, `Region::EnGb`: unit names from CLDR en-GB ("metre", "litre",
+  "tonne", "per cent") and "and" in cardinals ("two hundred and twelve"),
+  from CLDR `%spellout-numbering-verbose` without its commas. xtask vendors
+  `cldr-units-full/main/en-GB` and generates `LangData::regions`.
+
+### Changed
+
+- `en`: bare `h` and `t` after a number are units (they were left as
+  written: `7 h` was "seven h"); `12 t` is "twelve tonnes", not CLDR's
+  "metric tons".
+
 ## [0.2.0] - 2026-10-18
 
 ### Added

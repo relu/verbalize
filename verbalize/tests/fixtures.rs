@@ -890,3 +890,40 @@ fn en_abbreviations_stop_at_line_breaks() {
 fn ro_abbreviations_stop_at_line_breaks() {
     abbreviations_stop_at_line_breaks(Language::Ro);
 }
+
+/// en-GB differs from en-US in numbers only by an inserted "and": removing
+/// every " and " from the British reading of a bare integer gives the
+/// American one, and the American one never contains "and".
+#[test]
+fn en_gb_cardinals_are_en_us_plus_and() {
+    let us = Normalizer::new(Language::En);
+    let gb = Normalizer::with_options(
+        Language::En,
+        Options {
+            region: Some(Region::EnGb),
+            ..Options::default()
+        },
+    );
+    let mut rng = XorShift(0x9e37_79b9_7f4a_7c15);
+    let mut numbers: Vec<u64> = (0..=1_200).collect();
+    for _ in 0..20_000 {
+        numbers.push(rng.next() % 1_000_000_000_000);
+    }
+    for n in numbers {
+        // Grouped, so the reading is a cardinal and never a year.
+        let written = {
+            let digits = n.to_string();
+            let mut out = String::new();
+            for (i, c) in digits.chars().enumerate() {
+                if i > 0 && (digits.len() - i) % 3 == 0 {
+                    out.push(',');
+                }
+                out.push(c);
+            }
+            out
+        };
+        let (a, b) = (us.normalize(&written), gb.normalize(&written));
+        assert!(!a.contains(" and "), "{written}: en-US reads {a:?}");
+        assert_eq!(b.replace(" and ", " "), a, "{written}: en-GB reads {b:?}");
+    }
+}

@@ -17,7 +17,20 @@ fn value(n: &Numeral) -> Value<'_> {
 
 /// Cardinal words via `%spellout-numbering` ("one point five" for decimals).
 pub(super) fn words(n: &Numeral) -> String {
-    let words = spell::spell(En, "%spellout-numbering", value(n));
+    words_in(false, n)
+}
+
+/// En-GB reads "and" after a hundred or thousand before the remainder
+/// ("two hundred and twelve"): CLDR's `%spellout-numbering-verbose`, with the
+/// commas it writes between the groups of a large number dropped, so the
+/// reading is the en-US one plus "and".
+fn words_in(british: bool, n: &Numeral) -> String {
+    let mut words = if british {
+        spell::spell(En, "%spellout-numbering-verbose", value(n)).replace(", ", " ")
+    } else {
+        spell::spell(En, "%spellout-numbering", value(n))
+    };
+    words = words.trim().to_string();
     if words.bytes().any(|b| b.is_ascii_digit()) {
         let mut digits = spell::digits(En, &n.integer.to_string());
         if !n.fraction.is_empty() {
@@ -90,6 +103,11 @@ fn clock_words(clock: Clock, with_meridiem: bool) -> String {
 }
 
 impl English {
+    /// Cardinal words in the selected region ("and" in en-GB).
+    pub(super) fn words_of(&self, n: &Numeral) -> String {
+        words_in(self.british, n)
+    }
+
     fn head_noun(&self, code: &str, n: &Numeral) -> String {
         let cldr = self.data.currencies.iter().find(|c| c.code == code);
         let category = self.units.category(n);
@@ -113,7 +131,7 @@ impl English {
             Scale::Billion => "billion",
             Scale::Trillion => "trillion",
         };
-        format!("{} {noun}", words(amount))
+        format!("{} {noun}", self.words_of(amount))
     }
 
     /// `$8.80` "eight dollars and eighty cents", `$0.99` "ninety-nine cents",
@@ -146,7 +164,7 @@ impl English {
                 out.push_str(&self.head_noun(code, &Numeral::int(20)));
             }
             (None, 0) => {
-                out.push_str(&words(&major));
+                out.push_str(&self.words_of(&major));
                 out.push(' ');
                 out.push_str(&self.head_noun(code, &major));
             }
@@ -158,23 +176,23 @@ impl English {
                     currency.minor.1
                 };
                 if amount.integer == 0 && cents > 0 {
-                    out.push_str(&words(&Numeral::int(cents)));
+                    out.push_str(&self.words_of(&Numeral::int(cents)));
                     out.push(' ');
                     out.push_str(minor);
                 } else {
-                    out.push_str(&words(&major));
+                    out.push_str(&self.words_of(&major));
                     out.push(' ');
                     out.push_str(&self.head_noun(code, &major));
                     if cents > 0 {
                         out.push_str(" and ");
-                        out.push_str(&words(&Numeral::int(cents)));
+                        out.push_str(&self.words_of(&Numeral::int(cents)));
                         out.push(' ');
                         out.push_str(minor);
                     }
                 }
             }
             _ => {
-                out.push_str(&words(amount));
+                out.push_str(&self.words_of(amount));
                 out.push(' ');
                 out.push_str(&self.head_noun(code, amount));
             }
@@ -206,7 +224,7 @@ impl English {
         };
         let mut out = String::new();
         if let Some(whole) = whole {
-            out.push_str(&words(whole));
+            out.push_str(&self.words_of(whole));
             out.push_str(" and ");
             if numerator == 1 {
                 out.push_str("a ");
@@ -214,7 +232,7 @@ impl English {
                 return out;
             }
         }
-        out.push_str(&words(&Numeral::from(numerator)));
+        out.push_str(&self.words_of(&Numeral::from(numerator)));
         out.push(' ');
         out.push_str(name);
         out
@@ -256,7 +274,7 @@ impl English {
             let word = match item {
                 MathItem::Number(n) => {
                     last_number = Some(n);
-                    words(n)
+                    self.words_of(n)
                 }
                 MathItem::Variable('π') | MathItem::Pi => "pi".to_string(),
                 MathItem::Variable(c) => c.to_string(),
@@ -295,7 +313,7 @@ impl English {
 pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Verbalized {
     let mut fallback = false;
     let spoken = match token {
-        Token::Cardinal(n) | Token::Decimal(n) => words(n),
+        Token::Cardinal(n) | Token::Decimal(n) => e.words_of(n),
         Token::Dotted(groups) => dotted_words(e, En, groups),
         Token::Electronic(written) => electronic_words(e, En, written),
         Token::Year { year, decade } => {
@@ -341,7 +359,7 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
             };
             format!(
                 "{} {}",
-                words(value),
+                e.words_of(value),
                 e.units.name(&unit, value, Case::Nominative)
             )
         }
@@ -352,7 +370,7 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
             };
             format!(
                 "{} {}",
-                words(value),
+                e.words_of(value),
                 e.units.name(&unit, value, Case::Nominative)
             )
         }
@@ -360,14 +378,18 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
             value,
             unit,
             hyphenated: false,
-        } => format!("{} {}", words(value), unit_words(e, unit, value)),
+        } => format!("{} {}", e.words_of(value), unit_words(e, unit, value)),
         // Attributive compounds take the singular: "a seventy-five-gram test".
         Token::Measure {
             value,
             unit,
             hyphenated: true,
         } => {
-            format!("{}-{}", words(value), unit_words(e, unit, &Numeral::int(1)))
+            format!(
+                "{}-{}",
+                e.words_of(value),
+                unit_words(e, unit, &Numeral::int(1))
+            )
         }
         Token::Time(clock) => clock_words(*clock, true),
         Token::TimeRange { from, to } => {
@@ -382,7 +404,7 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
         Token::Date { day, month, year } => e.date_words(*day, *month, *year, agreement.noun),
         Token::Range { from, to, unit } => {
             let end = |end: &RangeEnd| match end {
-                RangeEnd::Cardinal(n) => words(n),
+                RangeEnd::Cardinal(n) => e.words_of(n),
                 RangeEnd::Ordinal(n) => ordinal_words(*n),
                 RangeEnd::Year(y) => year_words(*y),
             };
@@ -394,7 +416,11 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
             out
         }
         Token::Score { left, right } => {
-            format!("{} to {}", words(&(*left).into()), words(&(*right).into()))
+            format!(
+                "{} to {}",
+                e.words_of(&(*left).into()),
+                e.words_of(&(*right).into())
+            )
         }
         Token::Telephone {
             groups,
@@ -434,7 +460,7 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
         } => e.fraction_words(whole.as_ref(), *numerator, *denominator),
         Token::Paragraph { plural } => (if *plural { "sections" } else { "section" }).to_string(),
         Token::Roman { from, to } => {
-            let word = |n: u8| words(&n.into());
+            let word = |n: u8| e.words_of(&n.into());
             match to {
                 Some(to) => format!("{} to {}", word(*from), word(*to)),
                 None => word(*from),
@@ -447,8 +473,8 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
         } => {
             let mut out = format!(
                 "{} times ten to the power of {}",
-                words(mantissa),
-                words(&signed_int(*exponent))
+                e.words_of(mantissa),
+                e.words_of(&signed_int(*exponent))
             );
             if let Some(unit) = unit {
                 out.push(' ');
@@ -458,14 +484,14 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
         }
         Token::Power { base, exponent } => {
             let base = match base {
-                PowerBase::Number(n) => words(n),
+                PowerBase::Number(n) => e.words_of(n),
                 PowerBase::Variable('π') => "pi".to_string(),
                 PowerBase::Variable(c) => c.to_string(),
             };
             match exponent {
                 2 => format!("{base} squared"),
                 3 => format!("{base} cubed"),
-                n => format!("{base} to the power of {}", words(&signed_int(*n))),
+                n => format!("{base} to the power of {}", e.words_of(&signed_int(*n))),
             }
         }
         Token::Chemical(parts) => chemical_words(e, parts),
@@ -481,7 +507,7 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
             } else {
                 "to"
             };
-            let mut out = format!("{} {joiner} {}", words(left), words(right));
+            let mut out = format!("{} {joiner} {}", e.words_of(left), e.words_of(right));
             if let Some(unit) = unit {
                 out.push(' ');
                 out.push_str(&unit_words(e, unit, right));
@@ -489,7 +515,11 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
             out
         }
         Token::Dose { groups, unit } => {
-            let mut out = groups.iter().map(words).collect::<Vec<_>>().join(", ");
+            let mut out = groups
+                .iter()
+                .map(|g| e.words_of(g))
+                .collect::<Vec<_>>()
+                .join(", ");
             if let Some(unit) = unit {
                 out.push(' ');
                 out.push_str(&unit_words(
@@ -504,7 +534,7 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
             let mut out = match (count.is_integer(), count.integer) {
                 (true, 1) => "once".to_string(),
                 (true, 2) => "twice".to_string(),
-                _ => format!("{} times", words(count)),
+                _ => format!("{} times", e.words_of(count)),
             };
             if let Some(unit) = per {
                 out.push(' ');
@@ -521,7 +551,11 @@ pub(super) fn verbalize(e: &English, token: &Token, agreement: Agreement) -> Ver
             // CLDR names pick singular/plural by value ("one minute").
             let part = |id: &'static str, n: &Numeral| {
                 let unit = UnitRef::Cldr { id, prefix: None };
-                format!("{} {}", words(n), e.units.name(&unit, n, Case::Nominative))
+                format!(
+                    "{} {}",
+                    e.words_of(n),
+                    e.units.name(&unit, n, Case::Nominative)
+                )
             };
             let mut out = part("angle-degree", degrees);
             if let Some(minutes) = minutes {

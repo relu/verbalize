@@ -20,7 +20,7 @@ pub(crate) const SUBSCRIPT: &str = "₀₁₂₃₄₅₆₇₈₉";
 pub(crate) const UNICODE_FRACTION_CHARS: &str = "½⅓⅔¼¾⅕⅛⅜⅝⅞";
 
 /// A unit symbol: letters (incl. µ, Ω), superscripts, an abbreviation dot.
-const SYM: &str = r"(?:I\. ?E\.|\p{L}[\p{L}²³.]*)";
+const SYM: &str = r"(?:I\. ?E\.|(?:person-)?\p{L}[\p{L}²³.]*)";
 
 /// Top-level domains a bare `name.tld` is recognised with; `z.B.`, `Dr.`
 /// and `3.10.` never end in one of these. A language removes the ones
@@ -1085,12 +1085,14 @@ pub(crate) fn measure<C: Context>(c: &C, text: &str, caps: &Caps<'_>) -> Option<
     let glued = text_of(caps, 2).is_empty();
     let symbol = group(caps, 3)?;
     let (unit, end) = captured_unit(c, text, symbol, glued)?;
+    let span = range.start..end;
+    let hyphenated = c.attributive(text, &span);
     Some(Match::new(
-        range.start..end,
+        span,
         Token::Measure {
             value,
             unit,
-            hyphenated: false,
+            hyphenated,
         },
     ))
 }

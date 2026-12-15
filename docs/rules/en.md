@@ -13,7 +13,9 @@ sources: CLDR en RBNF (`%spellout-numbering`, `%spellout-numbering-year`,
 `%spellout-ordinal`), CLDR en `units.json` and `currencies.json`.
 
 Regional variants (`Options::region`): `EnUs` is the default; `EnGb`
-changes numeric and ISO date order (§Date). Nothing else differs between regions.
+changes numeric and ISO date order (§Date), the spelling of unit names
+(§Measure, "En-GB unit names") and the "and" in cardinals (§Cardinal).
+Nothing else differs between regions.
 
 ## Cardinal
 
@@ -22,7 +24,22 @@ changes numeric and ISO date order (§Date). Nothing else differs between region
   "twenty-two thousand"). No gender agreement; "1 dollar"/"2 dollars"
   come from the CLDR plural category of the following noun's own class
   (Money, Measure).
-- **Source**: Chicago 9.54 (grouping); CLDR en `rbnf.json`.
+- **En-GB**: "and" after a hundred or a thousand before the rest
+  ("one hundred and one", "two hundred and twelve", "one thousand and
+  five", "one million and five"), by CLDR en `%spellout-numbering-verbose`
+  (the rulesets `%%and`/`%%commas`). That ruleset also writes commas
+  between the groups of a large number ("one million, two hundred
+  thousand"); they are dropped, so the British reading is exactly the
+  American one with " and " inserted (property test
+  `en_gb_cardinals_are_en_us_plus_and`). Years, ordinals, telephone and
+  digit-by-digit readings, and clock times take no "and". **Choice**: the
+  numbers of Decimal, Money, Measure and Range follow the Cardinal rule in
+  en-GB ("two hundred and twelve point five").
+- **Source**: Chicago 9.54 (grouping); CLDR en `rbnf.json`; for the
+  British "and", Cambridge Dictionary blog, "One thousand, one hundred and
+  ninety three: how to say numbers (1)" (Liz Walter, 2016-08-31: "in
+  British English we always include it"; American usage often omits it) and
+  "1066 and all that: How to say years" (2017-10-04).
 
 ## Year
 
@@ -134,8 +151,10 @@ changes numeric and ISO date order (§Date). Nothing else differs between region
   `G` + `rad`). The name set is the language's own data (CLDR long forms,
   `long_name`, the extra table), so the guard is data-driven, not a word
   list.
-- **Allow/deny list**: bare `in` (a word), `a`, `s`, `h`, `d`, `N`, `A`,
-  `J`, `G`, `t`, `c`, `y`, `mo`, `my` are never units after a bare number;
+- **Allow/deny list**: bare `in` (a word), `a`, `s`, `d`, `N`, `A`,
+  `J`, `G`, `c`, `y`, `mo`, `my` are never units after a bare number
+  (`h` "hour" and `t` "tonne" are, since a number then a space and `h` or
+  `t` is the SI spelling: `7 h` "seven hours", `12 t` "twelve tonnes");
   they still resolve inside compounds (`m/s`) and as prefix bases (`kN`).
   `L`/`l`, `mL`/`ml` both resolve to liters. A bare `G` is giga only
   before `/L`; other `G…` symbols (`Gpt`, `GB`) resolve normally. `cc` is
@@ -147,7 +166,41 @@ changes numeric and ISO date order (§Date). Nothing else differs between region
 - **Extra symbols** (no CLDR en unit): `IU`/`IE` international unit(s),
   `kU`, `mU`, `U` unit(s), `Gpt`/`Tpt` giga-/teraparticle(s), `G` giga,
   `mEq` milliequivalent(s), `mosmol` milliosmole(s), `kN` kilonewton(s),
-  `mSv` millisievert(s), `dB` decibel(s).
+  `mSv` millisievert(s), `dB` decibel(s), `t`/`kt`/`Mt` tonne(s),
+  kilotonne(s), megatonne(s), `Wh`/`MWh`/`GWh` watt/megawatt/gigawatt
+  hour(s), `person-Sv`/`person-mSv` person-sievert(s) and
+  person-millisievert(s) (collective dose; only the last element is
+  plural; `person-days` is a noun, not a unit).
+- **Tonne**: CLDR en names `t` "metric ton"; the SI Brochure (9th ed.,
+  Table 8, note e) gives "tonne" as the name and "metric ton" as a regional
+  alias, and CLDR en-GB says "tonne", so `t` is "tonne(s)" in both regions
+  (**choice** for en-US).
+- **Energy**: CLDR has `kWh` ("kilowatt-hours", hyphenated); `Wh`, `MWh`,
+  `GWh` are written without the hyphen. Spoken, the two are the same.
+- **Kelvin**: "kelvin", plural "kelvins" ("two hundred twelve kelvins"):
+  SI Brochure 9th ed. §5.3, "Unit names … are treated like ordinary nouns".
+  CLDR en-GB gives an unchanging "kelvin" for the plural; that one entry
+  is not taken over (`UnitTable::region_keep`). Hertz, lux and siemens do
+  not change in the plural (NIST SP 811 §9.2).
+- **Checked, no change needed**: `Sv`, `Gy`, `mSv/h`, `µSv/h` (and
+  `μSv/h`), `Pa`, `kPa`, `hPa`, `°C`, `ppm`, `W/m²`, `kg/day`, `m/s`,
+  `dB`, `Hz`, `kHz`, ranges (`3–5 people`, `2–3 sols`, `2–3 h`); `sol(s)`
+  is a word and is left as written. Each has a fixture.
+- **Attributive measure**: a measure directly after `a`, `an`, `this`,
+  `that`, `each` or `every` (one space, same line) and directly before a
+  lower-case word that is not a function word (`NOT_A_NOUN`: prepositions,
+  conjunctions, auxiliaries, pronouns, adverbs such as `of`, `is`, `away`)
+  modifies that noun: singular, hyphenated, "a nineteen-meter slope", "an
+  eight-hour shift", "a thirty-kilometer per hour limit". Not after `the`
+  (`the 7 h are up` has a plural count), not before `of`, a verb or the end
+  of the clause. **Choice** of the trigger list and of the singular
+  hyphenated reading (the same as the written `75-g` shape above); no
+  style-guide section was checked for it.
+- **En-GB unit names**: the long names are CLDR en-GB's, vendored as a
+  per-unit overlay on en (`cldr-units-full/main/en-GB`, only the units that
+  differ): "metre", "kilometre", "litre", "millilitre", "tonne", "per
+  cent" for `%`. Imperial and US units are as CLDR en-GB has them
+  ("US gallons"). `Options::region = EnGb` selects it.
 - **Source**: CLDR en `units.json`; NIST SP 811 for symbols.
 
 ## Time
